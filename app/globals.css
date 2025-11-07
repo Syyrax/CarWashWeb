@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #0f0f0f;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D4AF37;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B8941F;
+}
+
+/* Custom animations */
+@keyframes shimmer {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: calc(200px + 100%) 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.4), transparent);
+  background-size: 200px 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Glassmorphism effect */
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #D4AF37, #FFD700);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Button hover effects */
+.btn-primary {
+  @apply bg-gradient-to-r from-premium-gold to-yellow-500 text-black font-semibold px-8 py-3 rounded-lg transition-all duration-300 hover:shadow-lg hover:shadow-premium-gold/50 hover:scale-105;
+}
+
+.btn-secondary {
+  @apply border-2 border-premium-gold text-premium-gold font-semibold px-8 py-3 rounded-lg transition-all duration-300 hover:bg-premium-gold hover:text-black hover:scale-105;
+}
+
+/* Card hover effects */
+.card-hover {
+  @apply transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-premium-gold/20;
+}
+
+/* Section spacing */
+.section-padding {
+  @apply py-20 px-4;
+}
+
+/* Container */
+.container {
+  @apply max-w-7xl mx-auto;
+}
+
+input[type='range'].before-after-slider {
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.25);
+  outline: none;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+input[type='range'].before-after-slider:hover {
+  background: rgba(212, 175, 55, 0.5);
+}
+
+input[type='range'].before-after-slider::-webkit-slider-thumb {
+  appearance: none;
+  height: 18px;
+  width: 18px;
+  border-radius: 50%;
+  background: #D4AF37;
+  border: 3px solid rgba(0, 0, 0, 0.6);
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.4);
+}
+
+input[type='range'].before-after-slider::-moz-range-thumb {
+  height: 18px;
+  width: 18px;
+  border-radius: 50%;
+  background: #D4AF37;
+  border: 3px solid rgba(0, 0, 0, 0.6);
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.4);
+}
+
+input[type='range'].before-after-slider::-ms-thumb {
+  height: 18px;
+  width: 18px;
+  border-radius: 50%;
+  background: #D4AF37;
+  border: 3px solid rgba(0, 0, 0, 0.6);
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.4);
+}
